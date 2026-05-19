@@ -7,21 +7,21 @@
  * PBKDF2 sources under `../source/` are pure ISO C with no libnds
  * includes, so if KATs pass here they pass on hardware.
  *
- * Build: cd tests && make    (or: gcc -I../include -o run_kats run_kats.c)
+ * Each source file is compiled separately (see tests/Makefile) — we
+ * don't #include the .c bodies into this driver because sha256.c and
+ * sha512.c share macro names (CH/MAJ/BSIG/SSIG) and a static W[] array.
+ *
+ * Build: cd tests && make    (or: gcc -I../include -c ../source/*.c
+ *                              && gcc run_kats.c *.o)
  * Run:   ./run_kats           (exit 0 = all pass, 1 = any fail)
  */
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
-/* The vendored hash-bench files declare HBENCH_BANKED; supply a no-op. */
-#define HBENCH_BANKED
-
-#include "../source/sha256.c"
-#include "../source/sha512.c"
-#include "../source/ripemd160.c"
-#include "../source/hmac.c"
-#include "../source/pbkdf2.c"
+#include "hashes.h"
+#include "hmac.h"
+#include "pbkdf2.h"
 
 static int memeq(const void *a, const void *b, size_t n) {
     return memcmp(a, b, n) == 0;
