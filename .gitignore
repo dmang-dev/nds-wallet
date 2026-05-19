@@ -1,0 +1,12 @@
+build/
+*.elf
+*.map
+*.o
+*.d
+
+# Keep the published Phase 0 self-test ROM committed.
+!nds-wallet.nds
+
+*.swp
+Thumbs.db
+.DS_Store
